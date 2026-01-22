@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <script>
+    navigation.addEventListener('navigate', (ev) => {
+      ev.intercept({
+        precommitHandler(controller) {
+          if (ev.navigationType === 'push')
+            controller.redirect(ev.destination.url, { history: 'replace' })
+        }
+      })
+    })
+    </script>
+  </head>
+  <body>
+    <h1>Index</h1>
+    <a href="one.html">Navigate to One with replace</a>
+  </body>
+</html>
